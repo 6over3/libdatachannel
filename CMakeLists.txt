@@ -516,8 +516,11 @@ install(TARGETS datachannel EXPORT LibDataChannelTargets
 )
 
 if(MSVC)
-	install(FILES $<TARGET_PDB_FILE:datachannel>
-    DESTINATION ${CMAKE_INSTALL_BINDIR} OPTIONAL)
+	get_target_property(datachannel_target_type datachannel TYPE)
+	if (datachannel_target_type STREQUAL "EXECUTABLE" OR datachannel_target_type STREQUAL "SHARED_LIBRARY")
+		install(FILES $<TARGET_PDB_FILE:datachannel>
+			DESTINATION ${CMAKE_INSTALL_BINDIR} OPTIONAL)
+	endif()
 endif()
 
 install(FILES ${LIBDATACHANNEL_HEADERS}
